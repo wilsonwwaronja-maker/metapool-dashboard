@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Numbers, Explained: Intelligence Dashboard · Wilson Waronja</title>
+<meta name="description" content="An intelligence dashboard that explains every figure, answers questions in plain English and shows what to do next. See the 40-second demo, pricing and FAQ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your numbers, explained the moment you open them">
+<meta property="og:description" content="An intelligence dashboard that explains every figure, answers questions in plain English and shows what to do next. See the 40-second demo, pricing and FAQ.">
+<meta property="og:url" content="https://wilsonwwaronja-maker.github.io/metapool-dashboard/pitch/">
+<meta property="og:image" content="https://wilsonwwaronja-maker.github.io/metapool-dashboard/pitch/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141C52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<style>
+* { margin:0; box-sizing:border-box; }
+html, body { height:100%; background:#0D1440; overflow:hidden; font-family:'Inter', Arial, sans-serif; }
+.bar { position:fixed; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:12px; padding:0 16px; background:#0D1440; color:#E4E7F6; z-index:5; font-size:14px; }
+.bar .name { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
+.bar a.btn { color:#141C52; background:#F5F6FA; text-decoration:none; font-weight:600; padding:8px 14px; border-radius:20px; white-space:nowrap; }
+.bar a.btn.wa { background:#F07C1F; color:#141C52; }
+.stage { position:fixed; left:0; right:0; top:56px; bottom:56px; display:flex; align-items:center; justify-content:center; }
+.frame { flex:none; width:1920px; height:1080px; position:relative; transform-origin:center center; box-shadow:0 20px 60px rgba(0,0,0,0.4); border-radius:6px; overflow:hidden; }
+.frame > section { position:absolute; inset:0; width:1920px; height:1080px; display:none !important; }
+.frame > section.on { display:flex !important; }
+.nav { position:fixed; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; justify-content:center; gap:16px; color:#C8CDEB; font-size:14px; z-index:5; }
+.nav button { background:#1F2A6E; color:#F5F6FA; border:0; border-radius:20px; padding:8px 18px; font:600 14px 'Inter', Arial, sans-serif; cursor:pointer; }
+.nav button:disabled { opacity:0.35; cursor:default; }
+.progress { position:fixed; left:0; top:56px; height:3px; background:#F07C1F; z-index:6; transition:width .3s; }
+.hint { position:fixed; left:12px; right:12px; bottom:64px; background:#F5F6FA; color:#141C52; border-radius:12px; padding:10px 14px; font-size:13px; text-align:center; display:none; z-index:7; }
+@media (orientation:portrait) and (max-width:700px) { .hint { display:block; } .bar .dl { display:none; } }
+.xarrow { font-size:44px; line-height:1; color:#F7A35C; font-weight:700; }
+/* Deck styles */
+section { padding:128px; background:#F5F6FA; color:#3D4566; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+section.dark { background:#141C52; color:#C8CDEB; }
+section.withfoot { padding:128px 128px 160px; }
+
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A64E0B; margin:0 0 24px; }
+.dark .eyebrow { color:#F7A35C; }
+
+h1 { font-family:'Inter', Arial, sans-serif; font-size:88px; line-height:1.04; font-weight:800; letter-spacing:-0.025em; color:#141C52; margin:0 0 36px; }
+h2 { font-family:'Inter', Arial, sans-serif; font-size:60px; line-height:1.1; font-weight:800; letter-spacing:-0.02em; color:#141C52; margin:0 0 44px; }
+h3 { font-family:'Inter', Arial, sans-serif; font-size:34px; line-height:1.2; font-weight:700; letter-spacing:-0.01em; color:#141C52; margin:0 0 12px; }
+.dark h1, .dark h2, .dark h3 { color:#F5F6FA; }
+
+p { font-size:30px; line-height:1.45; margin:0; }
+.lead { font-size:36px; line-height:1.4; }
+ul { margin:0; padding-left:30px; }
+li { font-size:26px; line-height:1.4; margin:0 0 10px; }
+
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#5A6185; margin:0; }
+.dark .foot { color:#A3AAD6; }
+.foot a { color:inherit; }
+
+.shot { border-radius:14px; box-shadow:0 18px 50px rgba(20,28,82,0.18); object-fit:contain; background:#FBFBFD; }
+.dark .shot { box-shadow:0 18px 60px rgba(0,0,0,0.45); }
+
+.split { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; flex:1; }
+.points { display:flex; flex-direction:column; gap:36px; }
+.point h3 { margin:0 0 8px; }
+.point p { font-size:28px; }
+
+.q { background:#FBFBFD; border:2px solid #DCDFEE; border-radius:40px; padding:16px 28px; font-size:28px; color:#141C52; }
+
+.tag { display:inline-block; font-size:24px; font-weight:600; padding:6px 16px; border-radius:20px; }
+.tag.fact { background:#E3E6F7; color:#141C52; }
+.tag.read { background:#FFF0D6; color:#5C3A00; }
+.tag.rec { background:#DDF3E4; color:#0D4A23; }
+
+.cards { display:flex; gap:28px; }
+.card { flex:1; background:#FFFFFF; border-radius:18px; padding:36px; box-shadow:0 10px 30px rgba(20,28,82,0.08); border:1px solid #E4E7F2; display:flex; flex-direction:column; }
+.card .who { font-size:24px; font-weight:700; color:#A64E0B; margin:0 0 14px; }
+.card .ask { font-size:30px; line-height:1.3; font-weight:700; letter-spacing:-0.01em; color:#141C52; margin:0 0 20px; }
+.card .gets { font-size:24px; line-height:1.45; color:#3D4566; }
+
+.flow { display:flex; align-items:stretch; gap:20px; }
+.flow .box { flex:1; background:#1F2A6E; border-radius:18px; padding:36px; }
+.flow .box h3 { color:#F5F6FA; }
+.flow .box p { font-size:26px; color:#C8CDEB; }
+.flow .box.hl { background:#F5F6FA; }
+.flow .box.hl h3 { color:#141C52; }
+.flow .box.hl p { color:#3D4566; }
+.flow .arrow { width:44px; display:flex; align-items:center; justify-content:center; }
+
+.times { display:flex; gap:28px; margin-top:44px; }
+.time { flex:1; background:#1F2A6E; border-radius:18px; padding:28px 32px; }
+.time .big { font-size:56px; font-weight:800; letter-spacing:-0.02em; color:#F7A35C; line-height:1.05; margin:0 0 6px; }
+.time .what { font-size:26px; color:#C8CDEB; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.item { background:#FFFFFF; border-radius:18px; padding:36px 40px; box-shadow:0 10px 30px rgba(20,28,82,0.08); border:1px solid #E4E7F2; }
+.item p { font-size:26px; }
+
+.plans { display:flex; gap:24px; align-items:stretch; }
+.plan { flex:1; background:#FFFFFF; border-radius:18px; padding:36px; border:1px solid #E4E7F2; box-shadow:0 10px 30px rgba(20,28,82,0.06); display:flex; flex-direction:column; }
+.plan.pick { border:3px solid #F07C1F; box-shadow:0 14px 40px rgba(240,124,31,0.18); }
+.plan .name { font-size:24px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#A64E0B; margin:0 0 10px; }
+.plan .price { font-size:48px; font-weight:800; letter-spacing:-0.02em; color:#141C52; line-height:1.05; margin:0 0 6px; }
+.plan .per { font-size:24px; color:#5A6185; padding:0 0 16px; margin:0 0 18px; border-bottom:1px solid #DCDFEE; }
+.plan li { font-size:24px; margin:0 0 6px; }
+.band { margin-top:24px; background:#141C52; border-radius:18px; padding:22px 36px; }
+.band p { font-size:26px; color:#E4E7F6; }
+.band b { color:#F7A35C; }
+
+.faq { display:grid; grid-template-columns:1fr 1fr; column-gap:72px; row-gap:36px; }
+.faq .fq { font-size:30px; font-weight:700; letter-spacing:-0.01em; color:#141C52; line-height:1.3; margin:0 0 8px; }
+.faq .fa { font-size:24px; line-height:1.45; color:#3D4566; }
+
+.steps { display:flex; flex-direction:column; gap:26px; }
+.step { display:flex; gap:24px; align-items:flex-start; }
+.step .n { width:56px; height:56px; border-radius:28px; background:#F07C1F; color:#141C52; font-size:28px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; }
+.step p { font-size:30px; color:#E4E7F6; padding-top:6px; }
+.ccard { background:#F5F6FA; border-radius:22px; padding:48px; display:flex; flex-direction:column; gap:28px; }
+.ccard .label { font-size:24px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#A64E0B; margin:0 0 4px; }
+.ccard .line { font-size:36px; font-weight:700; letter-spacing:-0.01em; color:#141C52; }
+.ccard a { color:#141C52; }
+
+@keyframes rise { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+@keyframes lift { from { opacity:0; transform:scale(0.96); } to { opacity:1; transform:none; } }
+.rise { animation:rise 0.55s ease-out both; }
+.lift { animation:lift 0.7s ease-out both; }
+.d1 { animation-delay:0.15s; }
+.d2 { animation-delay:0.3s; }
+.d3 { animation-delay:0.45s; }
+
+</style>
+</head>
+<body>
+<div class="bar"><span class="name">Intelligence dashboard · Wilson Waronja</span>
+<a class="btn dl" href="Intelligence_Dashboard_Wilson_Waronja.pptx" download>PowerPoint</a>
+<a class="btn dl" href="Intelligence_Dashboard_Wilson_Waronja.pdf" download>PDF</a>
+<a class="btn wa" href="https://wa.me/254725309719?text=Hi%20Wilson%2C%20I%20saw%20your%20intelligence%20dashboard%20deck%20and%20would%20like%20a%20call.">WhatsApp</a></div>
+<div class="progress" id="progress"></div>
+<div class="stage" id="stage"><div class="frame" id="frame">
+<section id="cover" class="dark withfoot" data-transition="fade">
+<div style="display:grid;grid-template-columns:700px 1fr;gap:64px;align-items:center;flex:1">
+<div>
+<p class="eyebrow">Intelligence dashboard</p>
+<h1>Your numbers, explained the moment you open them</h1>
+<p class="lead">Every figure tells you what it means and what to do next. Ask it anything in plain English.</p>
+</div>
+<img class="shot lift d1" src="assets/home.jpg" alt="The intelligence dashboard’s executive summary, with revenue, margin, EBITDA and cash against budget" style="width:900px;height:506px">
+</div>
+<p class="foot">Wilson Waronja · FP&amp;A and Tech Services, Nairobi · Screens show demo data</p>
+</section>
+<section id="demo" class="dark withfoot" style="align-items:center">
+<p class="eyebrow" style="align-self:flex-start">See it working</p>
+<h2 style="align-self:flex-start;margin:0 0 32px">Forty seconds on the real dashboard</h2>
+<video class="shot demo-video" src="assets/demo.mp4" poster="assets/demo_still.png" muted loop playsinline preload="auto" aria-label="Screen recording: tapping revenue to see what it means, opening EBITDA for the breakdown and next steps, asking which companies need action, then the portfolio view" style="width:1112px;height:626px"></video>
+<p class="foot">Try it yourself: <a href="https://wilsonwwaronja-maker.github.io/metapool-dashboard/">wilsonwwaronja-maker.github.io/metapool-dashboard</a></p>
+</section>
+<section id="explain">
+<p class="eyebrow">1 · It explains</p>
+<h2>Tap any number to see what it means</h2>
+<div class="split" style="grid-template-columns:600px 1fr">
+<img class="shot lift" src="assets/hover.jpg" alt="Revenue pop-up showing actual, budget and variance, a plain-English insight and what to do" style="width:560px;height:635px">
+<div class="points">
+<div class="point rise d1"><h3>The figure, in context</h3><p>Actual, budget, last year and the full-year estimate, side by side.</p></div>
+<div class="point rise d2"><h3>The reason, in a sentence</h3><p>Which companies, customers or costs moved it, and by how much.</p></div>
+<div class="point rise d3"><h3>The next step</h3><p>What to check or change, then one more tap takes you down to the invoice behind it.</p></div>
+</div>
+</div>
+</section>
+<section id="ask">
+<p class="eyebrow">2 · It answers</p>
+<h2>Ask it anything, in your own words</h2>
+<div class="split" style="grid-template-columns:620px 1fr">
+<img class="shot lift" src="assets/chat.jpg" alt="The dashboard’s chat answering which companies need action now, ranked by money at stake" style="width:600px;height:600px">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<p class="q rise d1">Which companies need action now?</p>
+<p class="q rise d1">Is our forecast realistic?</p>
+<p class="q rise d2">Why isn’t profit turning into cash?</p>
+<p class="q rise d2">Which customers make us the most money?</p>
+<p class="rise d3" style="margin-top:20px">Answers come from your own figures, ranked by money at stake, with the working shown. No internet or AI subscription needed.</p>
+</div>
+</div>
+</section>
+<section id="decide">
+<p class="eyebrow">3 · It points the way</p>
+<h2 style="margin:0 0 32px">Every figure ends in a next step</h2>
+<img class="shot lift" src="assets/insight.jpg" alt="EBITDA window with the insight, what happened, why, why it matters and what to do, each labelled" style="width:1120px;height:580px;align-self:center">
+<div style="display:flex;gap:20px;justify-content:center;margin-top:28px" class="rise d2">
+<span class="tag fact">Fact: what happened</span><span class="tag read">Interpretation: why it matters</span><span class="tag rec">Recommendation: what to do</span>
+</div>
+</section>
+<section id="personas">
+<p class="eyebrow">Who uses it</p>
+<h2>Built for the people who decide with the numbers</h2>
+<div class="cards">
+<div class="card rise"><p class="who">CEO or Managing Director</p><p class="ask">“Are we on track, and where do I act first?”</p><p class="gets">The whole business on one page, with the few items that need a decision this month.</p></div>
+<div class="card rise d1"><p class="who">CFO or Finance Director</p><p class="ask">“How do I spend less time compiling and more time advising?”</p><p class="gets">A reconciled month-end pack with commentary, ready for the leadership meeting and the board.</p></div>
+<div class="card rise d2"><p class="who">Board, investors and lenders</p><p class="ask">“Is management in control, and what are the risks?”</p><p class="gets">Budget, forecast and cash at a glance, with risks named and every figure traceable.</p></div>
+<div class="card rise d3"><p class="who">Heads of department</p><p class="ask">“Am I within budget, and what is driving my numbers?”</p><p class="gets">Their own unit against budget, explained, without waiting on the finance team.</p></div>
+</div>
+</section>
+<section id="fit" class="dark">
+<p class="eyebrow">How it fits</p>
+<h2>Keep your system, your accountant and your reports</h2>
+<div class="flow">
+<div class="box rise"><h3>What you use today</h3><p>QuickBooks, Xero, Sage, SAP or Excel. Your team works exactly as now.</p></div>
+<div class="arrow"><span class="xarrow" aria-hidden="true" style="width:44px;height:44px;color:#F7A35C">&#8594;</span></div>
+<div class="box rise d1"><h3>Your month-end data</h3><p>Trial balance, budget, debtors and creditors, sent or shared read-only.</p></div>
+<div class="arrow"><span class="xarrow" aria-hidden="true" style="width:44px;height:44px;color:#F7A35C">&#8594;</span></div>
+<div class="box hl rise d2"><h3>Your intelligence dashboard</h3><p>Reconciled, explained and reviewed, on any laptop or phone.</p></div>
+</div>
+<div class="times rise d3">
+<div class="time"><p class="big">Up to 2 weeks</p><p class="what">to set up and map your accounts, once</p></div>
+<div class="time"><p class="big">2 working days</p><p class="what">each month, from receiving your finance team’s data</p></div>
+<div class="time"><p class="big">Every month</p><p class="what">a CFO’s commentary and a short economic review</p></div>
+</div>
+</section>
+<section id="premium" class="withfoot">
+<p class="eyebrow">Premium pack</p>
+<h2>A monthly second pair of eyes on your books</h2>
+<div class="grid2">
+<div class="item rise"><h3>Accounting issues, with the fix</h3><p>Misposted entries, missing accruals, cut-off and reconciliation gaps, each with the correcting entry or action.</p></div>
+<div class="item rise d1"><h3>Fraud and control risk flags</h3><p>Duplicate or round-sum payments, unusual suppliers, out-of-hours postings and gaps in approvals.</p></div>
+<div class="item rise d2"><h3>Monthly accounting risk rating</h3><p>One risk score per company, what moved it and the actions that bring it down, ready for the audit committee.</p></div>
+<div class="item rise d3"><h3>IFRS and US GAAP guidance</h3><p>Where a treatment may not comply, such as revenue, leases or provisions, and how to correct it before year end.</p></div>
+</div>
+<p class="foot">ACFE (2024): organisations lose an estimated 5% of revenue to fraud a year. Premium is a management review, not an audit.</p>
+</section>
+<section id="pricing" class="withfoot">
+<p class="eyebrow">Pricing</p>
+<h2 style="margin:0 0 32px">Costs less than one finance hire</h2>
+<div class="plans">
+<div class="plan rise"><p class="name">Essentials</p><p class="price">KES 25,000</p><p class="per">a month · set-up KES 35,000</p><ul><li>Monthly dashboard, every figure explained</li><li>Actual against budget</li><li>Ask it questions in plain English</li><li>WhatsApp and email support</li></ul></div>
+<div class="plan pick rise d1"><p class="name">Professional · recommended</p><p class="price">KES 45,000</p><p class="per">a month · set-up KES 60,000</p><ul><li>Everything in Essentials</li><li>Forecast and months of cash left</li><li>Profit by customer and product</li><li>CFO commentary and economic review</li><li>Monthly review call</li></ul></div>
+<div class="plan rise d2"><p class="name">Premium</p><p class="price">KES 85,000</p><p class="per">a month · set-up KES 90,000</p><ul><li>Everything in Professional</li><li>Accounting issues, with fixes</li><li>Fraud and control risk flags</li><li>Monthly accounting risk rating</li><li>IFRS and US GAAP guidance</li></ul></div>
+</div>
+<div class="band rise d3"><p><b>Two to five companies?</b> Group plans start at KES 90,000 a month, with a group and currency view and an SAP or ERP feed.</p></div>
+<p class="foot">Prices per company, plus VAT. Compare: in-house bookkeeper KES 55k+ a month · part-time CFO from KES 325k.</p>
+</section>
+<section id="faq">
+<p class="eyebrow">Questions · Getting started</p>
+<h2>Before you decide</h2>
+<div class="faq">
+<div><p class="fq">Do we need new software?</p><p class="fa">No. It works from what you already use: QuickBooks, Xero, Sage, SAP, Excel or any system that exports a trial balance.</p></div>
+<div><p class="fq">What does our finance team send?</p><p class="fa">The month’s trial balance, budget, and debtor and creditor lists. Premium also needs the general ledger detail.</p></div>
+<div><p class="fq">How long does it take?</p><p class="fa">Up to two weeks to set up. After that, each month is ready within two working days of receiving your data.</p></div>
+<div><p class="fq">We already have reports or Power BI. Why this?</p><p class="fa">Keep them. This adds what most reports leave out: the explanation, answers to your questions and the next step.</p></div>
+<div><p class="fq">Who does the work?</p><p class="fa">Wilson Waronja, CPA (K), prepares and reviews every pack. Your team sends the data; nothing else changes for them.</p></div>
+<div><p class="fq">Does it replace our accountant or auditor?</p><p class="fa">No. Your accountant keeps the books and your auditor signs the accounts. This turns their work into decisions.</p></div>
+</div>
+</section>
+<section id="faq2">
+<p class="eyebrow">Questions · Trust and terms</p>
+<h2>Your data, our standards</h2>
+<div class="faq">
+<div><p class="fq">Is our data safe?</p><p class="fa">The dashboard is a single file with no login or cloud service. A confidentiality agreement is signed before any data is shared.</p></div>
+<div><p class="fq">How accurate is it?</p><p class="fa">Every figure is reconciled to your trial balance and links back to its source. Answers are calculated from your data, never guessed.</p></div>
+<div><p class="fq">Is the Premium pack an audit?</p><p class="fa">No. It is a monthly management review that flags issues and risks early. It does not replace your statutory audit.</p></div>
+<div><p class="fq">Can we start small?</p><p class="fa">Yes. Start on Essentials and move up in any month as your needs grow.</p></div>
+<div><p class="fq">Can we cancel?</p><p class="fa">Yes. Plans run month to month with 30 days’ notice. Set-up is paid once.</p></div>
+<div><p class="fq">How do we pay?</p><p class="fa">Monthly in advance, in KES plus VAT, or in USD on request.</p></div>
+</div>
+</section>
+<section id="start" class="dark withfoot">
+<p class="eyebrow">Next step</p>
+<h2>See it on your own numbers</h2>
+<div style="display:grid;grid-template-columns:1fr 840px;gap:72px;align-items:start">
+<div class="steps">
+<div class="step rise"><p class="n">1</p><p>A free 30-minute call to understand your business and the decisions you face</p></div>
+<div class="step rise d1"><p class="n">2</p><p>Your finance team shares last month’s trial balance and budget</p></div>
+<div class="step rise d2"><p class="n">3</p><p>Your own intelligence dashboard within two weeks</p></div>
+</div>
+<div class="ccard lift d1">
+<div><p class="label">WhatsApp or call</p><p class="line"><a href="https://wa.me/254725309719">+254 725 309 719</a></p></div>
+<div><p class="label">Email</p><p class="line"><a href="mailto:wilsonwaronja@gmail.com">wilsonwaronja@gmail.com</a></p></div>
+<div><p class="label">Try the live demo</p><p class="line" style="font-size:26px"><a href="https://wilsonwwaronja-maker.github.io/metapool-dashboard/">wilsonwwaronja-maker.github.io/metapool-dashboard</a></p></div>
+</div>
+</div>
+<p class="foot">Wilson Waronja · CPA (K) · MBA, Financial Management · CIM · 18+ years in FP&amp;A · Referred by someone? Mention their name.</p>
+</section>
+</div></div>
+<div class="nav"><button id="prev" aria-label="Previous slide">&#8592; Back</button><span id="count"></span><button id="next" aria-label="Next slide">Next &#8594;</button></div>
+<div class="hint" id="hint">Turn your phone sideways for the best view. Swipe to move between slides.</div>
+<script>
+(function(){
+  var frame=document.getElementById('frame'), stage=document.getElementById('stage');
+  var slides=[].slice.call(frame.children), n=slides.length, i=0;
+  function fit(){ var s=Math.min(stage.clientWidth/1920, stage.clientHeight/1080)*0.98; frame.style.transform='scale('+s+')'; }
+  function show(k){
+    i=Math.max(0,Math.min(n-1,k));
+    slides.forEach(function(el,j){ el.classList.toggle('on', j===i); var v=el.querySelector('video'); if(v){ if(j===i){ v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); } });
+    document.getElementById('count').textContent=(i+1)+' / '+n;
+    document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===n-1;
+    document.getElementById('progress').style.width=((i+1)/n*100)+'%';
+    if(history.replaceState) history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);} if(e.key==='Home')show(0); if(e.key==='End')show(n-1); });
+  var x0=null; stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){ if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; });
+  window.addEventListener('resize',fit); fit();
+  var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
