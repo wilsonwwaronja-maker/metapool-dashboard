@@ -33,7 +33,7 @@ html, body { height:100%; background:#0D1440; overflow:hidden; font-family:'Inte
 .nav button:disabled { opacity:0.35; cursor:default; }
 .progress { position:fixed; left:0; top:56px; height:3px; background:#F07C1F; z-index:6; transition:width .3s; }
 .hint { position:fixed; left:12px; right:12px; bottom:64px; background:#F5F6FA; color:#141C52; border-radius:12px; padding:10px 14px; font-size:13px; text-align:center; display:none; z-index:7; }
-@media (orientation:portrait) and (max-width:700px) { .hint { display:block; } .bar .dl { display:none; } }
+@media (orientation:portrait) and (max-width:700px) { .hint { display:block; } .bar .name { display:none; } .bar { justify-content:center; gap:6px; padding:0 8px; } .bar a.btn { padding:7px 10px; font-size:12px; } }
 .xarrow { font-size:44px; line-height:1; color:#F7A35C; font-weight:700; }
 /* Deck styles */
 section { padding:128px; background:#F5F6FA; color:#3D4566; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
